@@ -1,0 +1,421 @@
+{
+  "datasets": [
+    {
+      "name": "649e0f90",
+      "displayName": "Untitled dataset",
+      "queryLines": [
+        "USE CATALOG `workspace`;\n",
+        "USE SCHEMA `default`;\n",
+        "\n",
+        "SELECT grid_valid AS starting_position,\n",
+        "\n",
+        "       COUNT(*) AS entries,\n",
+        "\n",
+        "       ROUND(100 * AVG(podium), 1) AS podium_pct\n",
+        "\n",
+        "FROM workspace.f1.race_performance\n",
+        "\n",
+        "WHERE grid_valid IS NOT NULL\n",
+        "\n",
+        "GROUP BY grid_valid\n",
+        "\n",
+        "ORDER BY starting_position;"
+      ]
+    },
+    {
+      "name": "b6c40373",
+      "displayName": "Untitled dataset",
+      "queryLines": [
+        "USE CATALOG `workspace`;\n",
+        "USE SCHEMA `default`;\n",
+        "\n",
+        "SELECT constructor, COUNT(*) AS race_entries,\n",
+        "\n",
+        "       SUM(points) AS race_points, SUM(win) AS wins,\n",
+        "\n",
+        "       ROUND(AVG(points), 2) AS points_per_entry\n",
+        "\n",
+        "FROM workspace.f1.race_performance\n",
+        "\n",
+        "GROUP BY constructor\n",
+        "\n",
+        "HAVING COUNT(*) >= 20\n",
+        "\n",
+        "ORDER BY points_per_entry DESC;"
+      ]
+    },
+    {
+      "name": "3815bb86",
+      "displayName": "Untitled dataset",
+      "queryLines": [
+        "USE CATALOG `workspace`;\n",
+        "USE SCHEMA `default`;\n",
+        "\n",
+        "SELECT driver, COUNT(positions_gained) AS comparable_entries,\n",
+        "\n",
+        "       ROUND(AVG(positions_gained), 2) AS avg_gain\n",
+        "\n",
+        "FROM workspace.f1.race_performance\n",
+        "\n",
+        "WHERE positions_gained IS NOT NULL\n",
+        "\n",
+        "GROUP BY driver\n",
+        "\n",
+        "HAVING COUNT(*) >= 20\n",
+        "\n",
+        "ORDER BY avg_gain DESC;"
+      ]
+    },
+    {
+      "name": "4530288c",
+      "displayName": "Untitled dataset",
+      "queryLines": [
+        "USE CATALOG `workspace`;\n",
+        "USE SCHEMA `default`;\n",
+        "\n",
+        "SELECT constructor, COUNT(avg_pit_seconds) AS entries_with_data,\n",
+        "\n",
+        "       ROUND(AVG(avg_pit_seconds), 2) AS mean_seconds\n",
+        "\n",
+        "FROM workspace.f1.race_performance\n",
+        "\n",
+        "WHERE avg_pit_seconds IS NOT NULL\n",
+        "\n",
+        "GROUP BY constructor\n",
+        "\n",
+        "HAVING COUNT(avg_pit_seconds) >= 20\n",
+        "\n",
+        "ORDER BY mean_seconds;"
+      ]
+    },
+    {
+      "name": "40c3dd91",
+      "displayName": "Untitled dataset",
+      "queryLines": [
+        "USE CATALOG `workspace`;\n",
+        "USE SCHEMA `default`;\n",
+        "\n",
+        "SELECT constructor, COUNT(avg_pit_seconds) AS entries_with_data,\n",
+        "\n",
+        "       ROUND(AVG(avg_pit_seconds), 2) AS mean_seconds\n",
+        "\n",
+        "FROM workspace.f1.race_performance\n",
+        "\n",
+        "WHERE avg_pit_seconds IS NOT NULL\n",
+        "\n",
+        "GROUP BY constructor\n",
+        "\n",
+        "HAVING COUNT(avg_pit_seconds) >= 20\n",
+        "\n",
+        "ORDER BY mean_seconds;"
+      ]
+    },
+    {
+      "name": "d396c620",
+      "displayName": "Untitled dataset",
+      "queryLines": [
+        "USE CATALOG `workspace`;\n",
+        "USE SCHEMA `default`;\n",
+        "\n",
+        "SELECT constructor, COUNT(avg_pit_seconds) AS entries_with_data,\n",
+        "\n",
+        "       ROUND(AVG(avg_pit_seconds), 2) AS mean_seconds\n",
+        "\n",
+        "FROM workspace.f1.race_performance\n",
+        "\n",
+        "WHERE avg_pit_seconds IS NOT NULL\n",
+        "\n",
+        "GROUP BY constructor\n",
+        "\n",
+        "HAVING COUNT(avg_pit_seconds) >= 20\n",
+        "\n",
+        "ORDER BY mean_seconds;"
+      ]
+    },
+    {
+      "name": "3e5f2cf8",
+      "displayName": "Untitled dataset",
+      "queryLines": [
+        "USE CATALOG `workspace`;\n",
+        "USE SCHEMA `default`;\n",
+        "\n",
+        "SELECT constructor, COUNT(*) AS race_entries,\n",
+        "\n",
+        "       SUM(points) AS race_points, SUM(win) AS wins,\n",
+        "\n",
+        "       ROUND(AVG(points), 2) AS points_per_entry\n",
+        "\n",
+        "FROM workspace.f1.race_performance\n",
+        "\n",
+        "GROUP BY constructor\n",
+        "\n",
+        "HAVING COUNT(*) >= 20\n",
+        "\n",
+        "ORDER BY points_per_entry DESC;"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "19413dce",
+      "displayName": "Untitled Page",
+      "layout": [
+        {
+          "widget": {
+            "name": "6f83605b",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "649e0f90",
+                  "fields": [
+                    {
+                      "name": "starting_position",
+                      "expression": "`starting_position`"
+                    },
+                    {
+                      "name": "avg(podium_pct)",
+                      "expression": "AVG(`podium_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Starting Grid Position vs. Podium Probability",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  "#981717"
+                ],
+                "layout": "layer"
+              },
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "starting_position",
+                  "axis": {
+                    "title": "Starting Grid Position"
+                  },
+                  "displayName": "Starting Grid Position",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(podium_pct)",
+                  "axis": {
+                    "title": "Podium Probability (%)"
+                  },
+                  "displayName": "Podium Probability (%)",
+                  "scale": {
+                    "type": "quantitative",
+                    "domain": {
+                      "max": 100
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 12,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "90750064",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "3815bb86",
+                  "fields": [
+                    {
+                      "name": "avg(avg_gain)",
+                      "expression": "AVG(`avg_gain`)"
+                    },
+                    {
+                      "name": "driver",
+                      "expression": "`driver`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Average Positions Gained by Driver",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  "#981717"
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "avg(avg_gain)",
+                  "axis": {
+                    "title": "Average Positions Gained"
+                  },
+                  "displayName": "avg_gain",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "driver",
+                  "axis": {
+                    "title": "Drivers"
+                  },
+                  "displayName": "Drivers",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "0f9bbe9e",
+      "displayName": "Global Filters",
+      "layout": [
+        {
+          "widget": {
+            "name": "9eb72d18",
+            "queries": [
+              {
+                "name": "dashboards/01f1f36832fd168c97afb31e54f3750e/datasets/c18f12d9b45f47418cccc74d71105af8_starting_position",
+                "query": {
+                  "datasetName": "649e0f90",
+                  "fields": [
+                    {
+                      "name": "starting_position",
+                      "expression": "`starting_position`"
+                    },
+                    {
+                      "name": "starting_position_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "starting_position",
+                    "queryName": "dashboards/01f1f36832fd168c97afb31e54f3750e/datasets/c18f12d9b45f47418cccc74d71105af8_starting_position"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "86aa0265",
+            "queries": [
+              {
+                "name": "dashboards/01f1f36832fd168c97afb31e54f3750e/datasets/01f1f368659513ae9ea70e22320d1401_driver",
+                "query": {
+                  "datasetName": "3815bb86",
+                  "fields": [
+                    {
+                      "name": "driver",
+                      "expression": "`driver`"
+                    },
+                    {
+                      "name": "driver_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "driver",
+                    "queryName": "dashboards/01f1f36832fd168c97afb31e54f3750e/datasets/01f1f368659513ae9ea70e22320d1401_driver"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 1,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
